@@ -1,0 +1,490 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Full Adder Calculator</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1220;
+    color: #f4f7fb;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 850px;
+    margin: auto;
+}
+
+nav {
+    padding: 22px 0;
+    border-bottom: 1px solid #29384c;
+}
+
+.logo {
+    color: #45c9e8;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: white;
+}
+
+.hero {
+    text-align: center;
+    padding: 55px 0 35px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.hero h1 span {
+    color: #45c9e8;
+}
+
+.hero p {
+    color: #9aabc0;
+}
+
+section {
+    margin: 25px 0;
+}
+
+.section-title {
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.section-title span {
+    color: #45c9e8;
+}
+
+.card {
+    background: #141f30;
+    border: 1px solid #29384c;
+    border-radius: 15px;
+    padding: 28px;
+}
+
+.input-panel {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.input-group {
+    text-align: center;
+}
+
+.input-group h3 {
+    margin-bottom: 12px;
+}
+
+.input-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.bit-btn {
+    width: 52px;
+    height: 52px;
+    border: 1px solid #29384c;
+    border-radius: 10px;
+    background: #1c2b40;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.bit-btn.active {
+    background: #45c9e8;
+    color: #07131c;
+    font-weight: bold;
+    border-color: #45c9e8;
+}
+
+.status {
+    color: #9aabc0;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.button-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.main-button,
+.secondary-button {
+    padding: 12px 22px;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+}
+
+.main-button {
+    background: #45c9e8;
+    color: #07131c;
+}
+
+.secondary-button {
+    background: #1c2b40;
+    color: white;
+    border: 1px solid #29384c;
+}
+
+.main-button:hover {
+    background: #73d9ef;
+}
+
+.secondary-button:hover {
+    border-color: #45c9e8;
+}
+
+.output-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 28px;
+}
+
+.output-box {
+    text-align: center;
+    padding: 22px;
+    background: #1c2b40;
+    border-radius: 12px;
+}
+
+.output-box h3 {
+    color: #9aabc0;
+    font-size: 14px;
+}
+
+.output-value {
+    color: #45c9e8;
+    font-size: 45px;
+    font-weight: bold;
+}
+
+.carry-value {
+    color: #a78bfa;
+}
+
+.expression {
+    text-align: center;
+    margin-top: 18px;
+    padding: 13px;
+    background: #1c2b40;
+    border-radius: 9px;
+    color: #9aabc0;
+}
+
+.steps {
+    margin-top: 18px;
+    padding: 20px;
+    background: #1c2b40;
+    border-radius: 10px;
+    color: #9aabc0;
+}
+
+.steps h3 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+.steps p {
+    margin: 7px 0;
+}
+
+.steps strong {
+    color: #45c9e8;
+}
+
+footer {
+    text-align: center;
+    color: #9aabc0;
+    border-top: 1px solid #29384c;
+    padding: 22px 0;
+    margin-top: 40px;
+}
+
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .output-value {
+        font-size: 35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <nav>
+        <div class="logo">Full Adder <span>Calculator</span></div>
+    </nav>
+
+    <header class="hero">
+        <h1>Full Adder <span>Calculator</span></h1>
+        <p>Select binary inputs to calculate Sum and Carry Out.</p>
+    </header>
+
+    <section>
+        <h2 class="section-title">01. <span>Binary Inputs</span></h2>
+
+        <div class="card">
+
+            <div class="input-panel">
+
+                <div class="input-group">
+                    <h3>Input A</h3>
+                    <div class="input-buttons">
+                        <button class="bit-btn active" id="A0"
+                            onclick="setInput('A', 0)">0</button>
+                        <button class="bit-btn" id="A1"
+                            onclick="setInput('A', 1)">1</button>
+                    </div>
+                    <p class="status" id="statusA">LOW · 0</p>
+                </div>
+
+                <div class="input-group">
+                    <h3>Input B</h3>
+                    <div class="input-buttons">
+                        <button class="bit-btn active" id="B0"
+                            onclick="setInput('B', 0)">0</button>
+                        <button class="bit-btn" id="B1"
+                            onclick="setInput('B', 1)">1</button>
+                    </div>
+                    <p class="status" id="statusB">LOW · 0</p>
+                </div>
+
+                <div class="input-group">
+                    <h3>Carry In</h3>
+                    <div class="input-buttons">
+                        <button class="bit-btn active" id="Cin0"
+                            onclick="setInput('Cin', 0)">0</button>
+                        <button class="bit-btn" id="Cin1"
+                            onclick="setInput('Cin', 1)">1</button>
+                    </div>
+                    <p class="status" id="statusCin">LOW · 0</p>
+                </div>
+
+            </div>
+
+            <div class="button-row">
+                <button class="main-button" onclick="calculate()">
+                    Calculate
+                </button>
+
+                <button class="secondary-button" onclick="resetInputs()">
+                    Reset
+                </button>
+            </div>
+
+            <div class="output-grid">
+
+                <div class="output-box">
+                    <h3>SUM</h3>
+                    <div class="output-value" id="sumOutput">--</div>
+                </div>
+
+                <div class="output-box">
+                    <h3>CARRY OUT</h3>
+                    <div class="output-value carry-value" id="carryOutput">--</div>
+                </div>
+
+            </div>
+
+            <div class="expression" id="expression">
+                Select inputs and click Calculate.
+            </div>
+
+            <div class="steps" id="calculationSteps">
+                <h3>Calculation Steps</h3>
+                <p>Your calculation details will appear here.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        Full Adder Calculator
+    </footer>
+
+</div>
+
+<script>
+
+// Store inputs in an array
+let inputValues = [0, 0, 0];
+
+// Store calculation result
+let lastCalculation = null;
+
+
+// Change input values
+function setInput(name, value) {
+
+    const index = { A: 0, B: 1, Cin: 2 }[name];
+
+    inputValues[index] = value;
+
+    document.getElementById(name + value)
+        .classList.add("active");
+
+    document.getElementById(name + (1 - value))
+        .classList.remove("active");
+
+    let status = document.getElementById("status" + name);
+
+    status.textContent = value === 1 ? "HIGH · 1" : "LOW · 0";
+
+    status.style.color = value === 1
+        ? "#45c9e8"
+        : "#9aabc0";
+
+    clearResult();
+}
+
+
+// Clear previous results
+function clearResult() {
+
+    lastCalculation = null;
+
+    document.getElementById("sumOutput").textContent = "--";
+
+    document.getElementById("carryOutput").textContent = "--";
+
+    document.getElementById("expression").textContent =
+        "Inputs changed. Click Calculate.";
+
+    document.getElementById("calculationSteps").innerHTML =
+        "<h3>Calculation Steps</h3><p>Your inputs are ready.</p>";
+}
+
+
+// Calculate Sum and Carry
+function calculate() {
+
+    let A = inputValues[0];
+    let B = inputValues[1];
+    let Cin = inputValues[2];
+
+    let Sum = A ^ B ^ Cin;
+
+    let Cout = (A & B) | (A & Cin) | (B & Cin);
+
+    lastCalculation = {
+        A: A,
+        B: B,
+        Cin: Cin,
+        Sum: Sum,
+        Cout: Cout
+    };
+
+    displayOutput();
+    displaySteps();
+}
+
+
+// Display the result
+function displayOutput() {
+
+    document.getElementById("sumOutput").textContent =
+        lastCalculation.Sum;
+
+    document.getElementById("carryOutput").textContent =
+        lastCalculation.Cout;
+
+    document.getElementById("expression").textContent =
+        "Inputs: " + lastCalculation.A + " + " +
+        lastCalculation.B + " + " + lastCalculation.Cin +
+        " — Calculation completed.";
+}
+
+
+// Display calculation steps
+function displaySteps() {
+
+    let A = lastCalculation.A;
+    let B = lastCalculation.B;
+    let Cin = lastCalculation.Cin;
+
+    let Sum = lastCalculation.Sum;
+    let Cout = lastCalculation.Cout;
+
+    document.getElementById("calculationSteps").innerHTML = `
+
+        <h3>Calculation Steps</h3>
+
+        <p><strong>Step 1:</strong>
+        Total = ${A} + ${B} + ${Cin} = ${A + B + Cin}</p>
+
+        <p><strong>Step 2:</strong>
+        Sum = A XOR B XOR Cin = ${Sum}</p>
+
+        <p><strong>Step 3:</strong>
+        Carry Out = ${Cout}</p>
+
+        <p><strong>Final Output:</strong>
+        Sum = ${Sum}, Carry Out = ${Cout}</p>
+
+    `;
+}
+
+
+// Reset all inputs
+function resetInputs() {
+
+    inputValues = [0, 0, 0];
+
+    ["A", "B", "Cin"].forEach(function(name) {
+
+        document.getElementById(name + "0")
+            .classList.add("active");
+
+        document.getElementById(name + "1")
+            .classList.remove("active");
+
+        document.getElementById("status" + name).textContent =
+            "LOW · 0";
+
+        document.getElementById("status" + name).style.color =
+            "#9aabc0";
+
+    });
+
+    clearResult();
+}
+
+</script>
+
+</body>
+</html>
